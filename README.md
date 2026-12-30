@@ -1,6 +1,6 @@
 # 汽水音乐自动脚本
 
-面向 Windows 的汽水音乐桌面辅助工具，支持 Android 与 iPhone 通过 USB 连接。提供设备识别、实时画面、任务控制、运行日志和免费听时长管理，便携版解压即可使用。
+面向 Windows 的汽水音乐桌面辅助工具，支持 Android 与 iPhone 通过 USB 连接。提供设备识别、实时画面、任务控制、运行日志和免费听时长管理，下载源码安装依赖后即可使用。
 
 > 当前版本：`v1.4.0`
 >
@@ -115,7 +115,7 @@ python -m venv .venv
 - 内置运行环境、手机驱动助手和中文说明
 - 首次启动自动检查系统、运行库、ADB 与 iPhone 驱动，并提供连接向导
 - iOS 17.0–26.x 内置 WDA 安装向导，无需手动部署开发环境
-- 便携版一键启动，无需单独安装 Python 或开发环境
+- 提供一键启动网页控制台脚本，自动调用项目内虚拟环境运行
 
 ## 兼容范围
 
@@ -125,23 +125,17 @@ python -m venv .venv
 | iPhone | iOS 27.0 及以上 | USB 免签直连 | 不需要证书、不需要越狱；iOS 27.0 已实机验证 |
 | iPhone | iOS 17.0–26.x | 内置 WebDriverAgent（WDA）向导 | 登录免费 Apple ID 后一键安装；签名通常约 7 天，需要续签 |
 | iPhone | iOS 16 及以下 | 暂不支持 | 当前最低支持 iOS 17.0 |
-| Windows | Windows 10 / 11 64 位 | 便携版 | 解压后直接启动 |
+| Windows | Windows 10 / 11 64 位 | 源码运行 | 安装 Python 依赖后双击启动脚本 |
 
 最低兼容范围为 Android 7.0、iPhone iOS 17.0。Apple 只在 iOS 27.0 及以上开放 CoreDevice 免签触控通道；iOS 17.0–26.x 可读取设备参数，自动点击使用内置 WDA 向导。
 
 ## 下载与启动
 
-> 以下为**原版便携打包版**的说明（`一键启动.bat` 等文件仅在便携压缩包中提供）。
-> 本仓库为源码版，请直接使用上方「[新手安装与启动步骤](#新手安装与启动步骤源码版必读)」启动。
-
-1. 打开 [Releases](https://github.com/guyue1337/qishui-music-automation/releases/latest)
-2. 下载 Release 中最新的 `qishui-music-automation-v*-portable.zip`
-3. 完整解压到硬盘，不要直接在压缩包内运行
-4. 双击 `一键启动.bat`
-5. 首次启动会显示环境与驱动检查，按向导选择 Android 或 iPhone
-6. 浏览器打开控制台后，选择设备平台并读取手机
-
-如果首次向导被关闭，可双击 `连接向导.bat` 或 `环境自检.bat` 重新检查。
+1. 打开本仓库主页：[github.com/2026action/qishui-auto-liqi](https://github.com/2026action/qishui-auto-liqi)
+2. 点击页面右上方绿色 `<> Code` 按钮，选择 **Download ZIP** 下载源码压缩包（或在终端用 git 克隆：`git clone https://github.com/2026action/qishui-auto-liqi.git`）
+3. 完整解压到本地文件夹，不要直接在压缩包内运行
+4. 按上方「[新手安装与启动步骤](#新手安装与启动步骤源码版必读)」完成前置准备：放置 `platform-tools`（ADB），创建 `.venv` 并安装依赖
+5. 双击 `启动网页控制台.bat`，在自动打开的浏览器页面选择设备平台并点击「读取当前设备」即可使用
 
 ## Android 连接
 
@@ -230,7 +224,7 @@ iOS 17.0–26.x 的免费 Apple ID 签名通常只有约 7 天有效期，不是
 
 ### 页面提示控制台连接已断开
 
-启动窗口被关闭后，网页将无法继续控制程序。请重新双击 `启动网页控制台.bat`（原版便携包为 `一键启动.bat`），并使用新打开的网页。
+启动窗口被关闭后，网页将无法继续控制程序。请重新双击 `启动网页控制台.bat`，并使用新打开的网页。
 
 ### 免费听天数显示 `--`
 
